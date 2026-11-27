@@ -5,6 +5,33 @@
 document.addEventListener("DOMContentLoaded", () => {
   console.log("Portal UPEMOR iniciado correctamente.");
 
+  const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+  const updateActiveNavigation = () => {
+    let activeLink = null;
+    const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+
+    navLinks.forEach((link) => {
+      const target = new URL(link.href, window.location.href);
+      const targetPath = target.pathname.replace(/\/+$/, "") || "/";
+      const pathMatches =
+        targetPath === currentPath ||
+        (targetPath !== "/" && currentPath.startsWith(`${targetPath}/`));
+      const matches = target.hash
+        ? pathMatches && target.hash === window.location.hash
+        : pathMatches && !window.location.hash;
+
+      if (matches) activeLink = link;
+    });
+
+    if (activeLink) {
+      navLinks.forEach((link) => link.classList.remove("active"));
+      activeLink.classList.add("active");
+    }
+  };
+
+  updateActiveNavigation();
+  window.addEventListener("hashchange", updateActiveNavigation);
+
   // 1. Filtrado dinámico de la Oferta Académica en el DOM
   const filterInput = document.getElementById("filter-carreras");
   const carreraCards = document.querySelectorAll(".carrera-card");
@@ -71,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       contactFeedback.classList.remove("display-none");
       contactFeedback.innerHTML = `
-                <span class="text-warning"><i class="fa-solid fa-circle-check me-1"></i> Gracias por comunicarte. Responderemos a <strong>${email}</strong> a la brevedad.</span>
+                <span class="text-warning"><i class="fa-solid fa-circle-check me-1"></i> Transmisión simulada recibida desde <strong>${email}</strong>. El Mando de Defensa ha registrado tu reporte.</span>
             `;
 
       contactForm.reset();

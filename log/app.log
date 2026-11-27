@@ -282,3 +282,79 @@
 [2026-11-25 20:01:45] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
 [2026-11-25 20:01:45] [INFO] Se ha generado con exito la conexión a la base de datos {"clase":"MyConnection"}
 [2026-11-25 20:01:45] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:40:23] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:40:23] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:40:23] [ERROR] Se ha generado un error al realizar la conexión con exito {"error":"SQLSTATE[HY000] [1045] Access denied for user 'diego'@'localhost' (using password: YES)","clase":"MyConnection"}
+[2026-11-27 21:40:28] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:40:28] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:40:28] [ERROR] Se ha generado un error al realizar la conexión con exito {"error":"SQLSTATE[HY000] [1045] Access denied for user 'diego'@'localhost' (using password: YES)","clase":"MyConnection"}
+[2026-11-27 21:40:40] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:40:40] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:40:40] [INFO] Se ha generado con éxito la conexión a la base de datos {"clase":"MyConnection"}
+[2026-11-27 21:40:40] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:40:40] [INFO] Se ha creado el frontController con exito
+[2026-11-27 21:41:08] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:41:08] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:41:08] [INFO] Se ha generado con éxito la conexión a la base de datos {"clase":"MyConnection"}
+[2026-11-27 21:41:08] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:41:08] [INFO] Se ha creado el frontController con exito
+[2026-11-27 21:43:23] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:43:23] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:43:23] [INFO] Se ha generado con éxito la conexión a la base de datos {"clase":"MyConnection"}
+[2026-11-27 21:43:23] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:43:23] [INFO] Se ha creado el frontController con exito
+[2026-11-27 21:43:23] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:43:23] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:43:23] [INFO] Se ha generado con éxito la conexión a la base de datos {"clase":"MyConnection"}
+[2026-11-27 21:43:23] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:43:23] [INFO] Se ha creado el frontController con exito
+[2026-11-27 21:43:23] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:43:23] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:43:23] [INFO] Se ha generado con éxito la conexión a la base de datos {"clase":"MyConnection"}
+[2026-11-27 21:43:23] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:43:23] [INFO] Se ha creado el frontController con exito
+[2026-11-27 21:43:23] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:43:23] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:43:23] [INFO] Se ha generado con éxito la conexión a la base de datos {"clase":"MyConnection"}
+[2026-11-27 21:43:23] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:43:23] [INFO] Se ha creado el frontController con exito
+[2026-11-27 21:43:23] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:43:23] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:43:23] [INFO] Se ha generado con éxito la conexión a la base de datos {"clase":"MyConnection"}
+[2026-11-27 21:43:23] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:43:23] [INFO] Se ha creado el frontController con exito
+[2026-11-27 21:43:44] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:43:44] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:43:44] [INFO] Se ha generado con éxito la conexión a la base de datos {"clase":"MyConnection"}
+[2026-11-27 21:43:44] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:43:44] [INFO] Se ha creado el frontController con exito
+[2026-11-27 21:43:59] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:43:59] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:43:59] [INFO] Se ha generado con éxito la conexión a la base de datos {"clase":"MyConnection"}
+[2026-11-27 21:43:59] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:43:59] [INFO] Se ha creado el frontController con exito
+[2026-11-27 21:44:02] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:44:02] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:44:02] [INFO] Se ha generado con éxito la conexión a la base de datos {"clase":"MyConnection"}
+[2026-11-27 21:44:02] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:44:02] [INFO] Se ha creado el frontController con exito
+[2026-11-27 21:46:18] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:46:18] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:46:18] [INFO] Se ha generado con éxito la conexión a la base de datos {"clase":"MyConnection"}
+[2026-11-27 21:46:18] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:46:18] [INFO] Se ha creado el frontController con exito
+[2026-11-27 21:48:58] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:48:58] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:48:58] [INFO] Se ha generado con éxito la conexión a la base de datos {"clase":"MyConnection"}
+[2026-11-27 21:48:58] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:48:58] [INFO] Se ha creado el frontController con exito
+[2026-11-27 21:49:10] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:49:10] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:49:10] [INFO] Se ha generado con éxito la conexión a la base de datos {"clase":"MyConnection"}
+[2026-11-27 21:49:10] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:49:10] [INFO] Se ha creado el frontController con exito
+[2026-11-27 21:49:11] [INFO] Se ha creado el logger con exito
+[2026-11-27 21:49:11] [INFO] Se inicia proceso de creación de conexión {"clase":"MyConnection"}
+[2026-11-27 21:49:11] [INFO] Se ha generado con éxito la conexión a la base de datos {"clase":"MyConnection"}
+[2026-11-27 21:49:11] [INFO] Se ha probado la conexión con exito
+[2026-11-27 21:49:11] [INFO] Se ha creado el frontController con exito

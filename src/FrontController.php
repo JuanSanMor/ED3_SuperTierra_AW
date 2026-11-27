@@ -5,21 +5,63 @@ class FrontController
 
     public function __construct()
     {
-        $this->prefix = "/proyectoUpemor";
+        $this->prefix = rtrim(str_replace('\\', '/', dirname($_SERVER["SCRIPT_NAME"] ?? "")), "/");
     }
-    //funcion para obtener la ruta y rutear a la vista que corresponda
+
+    private function requireLogin(): void
+    {
+        if (!isset($_SESSION["login"])) {
+            $base = $this->prefix;
+            header("Location: {$base}/user/login");
+            exit;
+        }
+    }
+
     public function getRoute()
     {
-        //captura la url actual xe /contacto, /noticias etc
         $uri = parse_url($_SERVER["REQUEST_URI"] ?? "/", PHP_URL_PATH);
-        $route = str_replace($this->prefix, "", $uri);
-        if ($route === "" || $route === false) {
-            $route = "/";
+        $route = $uri ?: "/";
+        if ($this->prefix !== "" && strpos($route, $this->prefix) === 0) {
+            $route = substr($route, strlen($this->prefix));
         }
-
-        echo "<h1>" . $route . "</h1>";
+        $route = rtrim($route, "/") ?: "/";
 
         switch ($route) {
+            case "/":
+            case "/inicio":
+                require_once("./view/inicio.php");
+                break;
+            case "/unidades":
+                ControllerMilitaryUnit::getInstance()->main();
+                break;
+            case "/unidades/new":
+                $this->requireLogin();
+                ControllerMilitaryUnit::getInstance()->new();
+                break;
+            case "/unidades/edit":
+                $this->requireLogin();
+                ControllerMilitaryUnit::getInstance()->edit();
+                break;
+            case "/unidades/delete":
+                $this->requireLogin();
+                ControllerMilitaryUnit::getInstance()->delete();
+                break;
+            case "/armamento":
+                $this->requireLogin();
+                ControllerArmament::getInstance()->main();
+                break;
+            case "/armamento/new":
+                $this->requireLogin();
+                ControllerArmament::getInstance()->new();
+                break;
+            case "/armamento/edit":
+                $this->requireLogin();
+                ControllerArmament::getInstance()->edit();
+                break;
+            case "/armamento/delete":
+                $this->requireLogin();
+                ControllerArmament::getInstance()->delete();
+                break;
             case "/metricas":
                 require_once("./view/metricas.php");
                 break;
@@ -41,6 +83,24 @@ class FrontController
                 break;
             case "/ofertaAcademica/delete":
                 ControllerDegree::getInstance()->delete();
+                break;
+            case "/user/main":
+                ControllerUser::getInstance()->main();
+                break;
+            case "/user/new":
+                ControllerUser::getInstance()->new();
+                break;
+            case "/user/edit":
+                ControllerUser::getInstance()->edit();
+                break;
+            case "/user/delete":
+                ControllerUser::getInstance()->delete();
+                break;
+            case "/user/login":
+                ControllerUser::getInstance()->login();
+                break;
+            case "/user/logout":
+                ControllerUser::getInstance()->logout();
                 break;
             default:
                 require_once("./view/admisiones.php");

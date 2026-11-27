@@ -1,24 +1,23 @@
-<footer class="bg-dark text-white pt-5 pb-3">
+<footer class="text-white pt-5 pb-3" style="background: linear-gradient(135deg, #10284a 0%, #173866 100%) !important;">
     <div class="container">
         <div class="row g-4" id="contacto">
             <div class="col-lg-6">
                 <section>
-                    <h2 class="h4 fw-bold text-warning mb-3">UPEMOR</h2>
+                    <h2 class="h4 fw-bold text-warning mb-3">Mando de Defensa de Super Tierra</h2>
                     <address class="fst-normal text-white-50">
                         <p class="mb-2">
-                            <i class="fa-solid fa-location-dot me-2 text-warning"></i>
-                            Boulevard Cuauhnáhuac No. 566, Jiutepec Morelos
+                            <i class="fa-solid fa-earth-americas me-2 text-warning"></i>
+                            Distrito de la Capital, Sector de Defensa 01
                         </p>
                         <p class="mb-2">
                             <i class="fa-solid fa-envelope me-2 text-warning"></i>
-                            Contacto:
-                            <a href="mailto:informes@upemor.edu.mx"
-                                class="text-white text-decoration-none hover-warning">informes@upemor.edu.mx</a>
+                            Canal de comunicaciones:
+                            <a href="mailto:comunicaciones@super-tierra.example"
+                                class="text-white text-decoration-none hover-warning">comunicaciones@super-tierra.example</a>
                         </p>
                         <p class="mb-0">
-                            <i class="fa-solid fa-phone me-2 text-warning"></i> Teléfono:
-                            <a href="tel:1234567" class="text-white text-decoration-none hover-warning">Tel:
-                                +52(1234567)</a>
+                            <i class="fa-solid fa-phone me-2 text-warning"></i>
+                            Coordinación interna: <span class="text-white">Extensión 204</span>
                         </p>
                     </address>
                 </section>
@@ -26,19 +25,19 @@
             <div class="col-lg-6">
                 <div class="bg-secondary bg-opacity-25 p-4 rounded border border-secondary shadow-sm">
                     <h3 class="h5 text-warning mb-3">
-                        <i class="fa-solid fa-paper-plane me-2"></i>Formulario de Contacto
+                        <i class="fa-solid fa-satellite-dish me-2"></i>Transmisión al Mando
                     </h3>
                     <form id="contact-form">
                         <div class="mb-2">
                             <input type="email" class="form-control form-control-sm" id="contactEmail"
-                                placeholder="Tu correo electrónico" required />
+                                placeholder="Correo o identificador ciudadano" required />
                         </div>
                         <div class="mb-2">
                             <textarea class="form-control form-control-sm" id="contactMessage" rows="2"
-                                placeholder="Escribe tu mensaje..." required></textarea>
+                                placeholder="Escribe tu reporte para el Mando..." required></textarea>
                         </div>
                         <button type="submit" class="btn btn-warning btn-sm fw-bold w-100">
-                            Enviar Mensaje
+                            Enviar transmisión
                         </button>
                     </form>
                     <div id="contact-feedback" class="mt-2 text-center small d-none"></div>
@@ -48,7 +47,7 @@
         <hr class="border-secondary my-4" />
         <div class="text-center text-white-50 small">
             <p class="mb-0">
-                &copy; 2026 Universidad Politécnica del Estado de Morelos (UPEMOR). Todos los derechos reservados.
+                Módulo académico de demostración · Unidad de práctica de Super Tierra
             </p>
         </div>
     </div>
@@ -58,7 +57,7 @@
 <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-            <div class="modal-header text-white" style="background-color: #004d28;">
+            <div class="modal-header text-white" style="background-color: #10284a;">
                 <h3 class="modal-title h5 mb-0" id="loginModalLabel">
                     <i class="fa-solid fa-lock me-2"></i>Iniciar Sesión
                 </h3>
@@ -83,7 +82,7 @@
                         <label for="password" class="form-label fw-semibold">Contraseña</label>
                         <input type="password" class="form-control" id="password" required />
                     </div>
-                    <button type="submit" class="btn text-white w-100 fw-bold" style="background-color: #006837;">
+                    <button type="submit" class="btn text-dark w-100 fw-bold" style="background-color: #f5df38;">
                         Acceder
                     </button>
                 </form>

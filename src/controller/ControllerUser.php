@@ -40,6 +40,7 @@ class ControllerUser extends Controller
     public function new(): void
     {
         $titleDlg = "Agregar información de usuario";
+        $tipoPassword = "password";
         $objUser = new User();
         $errors = [];
 
@@ -57,14 +58,8 @@ class ControllerUser extends Controller
                     $objUser->setPassword($_POST["password"]);
                 }
                 $this->getInstance()->save($objUser);
-                header("Location: ./main");
-
-                /*if (!headers_sent()) {
-                    header("Location: ./main");
-                } else {
-                    echo "<script>window.location.href='./main';</script>";
-                }
-                exit;*/
+                header("Location: " . (isset($_SESSION["login"]) ? "./main" : "./login"));
+                exit;
             }
         } catch (Exception $ex) {
             $errors[] = $ex->getMessage();
@@ -114,36 +109,18 @@ class ControllerUser extends Controller
                 $email = $_POST["email"];
                 $password = $_POST["password"];
 
-                //Realizar proceso de autenticacion
-                //Validamos la existencia del usuario
-
                 $user = $this->getRepository()->getByEmail($email);
                 if ($user === null) {
                     throw new Exception("No se ha encontrado el usuario");
                 }
-                //Validamos la contraseña
-                //ERROR INTENCIONAL:
-                //1) password_hash() genera un hash NUEVO con salt aleatorio, por lo que
-                //   nunca sera igual al hash guardado en la BD. Para comparar se debe
-                //   usar password_verify($password, $hashGuardado).
-                //2) "!$passwordSeguro === $user->getPassword()" se evalua como
-                //   "(!$passwordSeguro) === $user->getPassword()" porque "!" tiene mas
-                //   precedencia que "===". El hash es un string no vacio, entonces
-                //   !$passwordSeguro es false y "false === hash" siempre es false:
-                //   la condicion nunca entra y CUALQUIER contraseña permite el login.
-                //FORMA CORRECTA (arreglo):
-                //if (!password_verify($password, $user->getPassword())) {
-                //    throw new Exception("Contraseña incorrecta");
-                //}
-                $passwordSeguro = password_hash($password, PASSWORD_DEFAULT);
-                if (!$passwordSeguro === $user->getPassword()) {
+                if (!password_verify($password, $user->getPassword())) {
                     throw new Exception("Contraseña incorrecta");
                 }
-                // Se ha encontrado el usuario
-                header("Location: ./");
                 $_SESSION["userName"] = $user->getName();
                 $_SESSION["userEmail"] = $user->getEmail();
                 $_SESSION["login"] = 1;
+                header("Location: ../");
+                exit;
             }
         } catch (Exception $ex) {
             $errors[] = $ex->getMessage();

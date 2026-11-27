@@ -3,9 +3,14 @@
    ========================================================================== */
 
 :root {
-  --upemor-green: #006837;
-  --upemor-dark-green: #004d28;
-  --upemor-gold: #ffc107;
+  --upemor-green: #1e4b86;
+  --upemor-dark-green: #10284a;
+  --upemor-gold: #f5df38;
+  --military-blue: #1e4b86;
+  --military-blue-dark: #10284a;
+  --military-yellow: #f5df38;
+  --bs-success-rgb: 30, 75, 134;
+  --bs-warning-rgb: 245, 223, 56;
   --upemor-light-gray: #f8f9fa;
   --upemor-dark-gray: #212529;
 }
@@ -24,6 +29,51 @@ body {
 /* Personalización de colores Institucionales */
 .bg-primary {
   background-color: var(--upemor-green) !important;
+}
+
+.bg-success {
+  background-color: var(--military-blue) !important;
+}
+
+.text-success {
+  color: var(--military-blue) !important;
+}
+
+.border-success {
+  border-color: var(--military-blue) !important;
+}
+
+.btn-success {
+  background-color: var(--military-blue);
+  border-color: var(--military-blue);
+  color: #ffffff;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+  background-color: var(--military-blue-dark);
+  border-color: var(--military-blue-dark);
+  color: #ffffff;
+}
+
+.btn-outline-success {
+  color: var(--military-blue);
+  border-color: var(--military-blue);
+}
+
+.btn-outline-success:hover {
+  background-color: var(--military-blue);
+  border-color: var(--military-blue);
+  color: #ffffff;
+}
+
+.bg-warning {
+  background-color: var(--military-yellow) !important;
+}
+
+.text-warning,
+.hover-warning:hover {
+  color: var(--military-yellow) !important;
 }
 
 .text-primary {
@@ -104,8 +154,22 @@ body {
 
 /* Sección Hero */
 .hero-section {
-  background: linear-gradient(135deg, var(--upemor-green) 0%, #003319 100%);
+  background: linear-gradient(135deg, var(--military-blue) 0%, var(--military-blue-dark) 100%);
   box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.hero-section h2,
+.hero-section h3,
+.hero-section p,
+.hero-section .lead {
+  color: #ffffff !important;
+}
+
+.hero-section .card h3,
+.hero-section .card p,
+.hero-section .card li,
+.hero-section .card strong {
+  color: #212529 !important;
 }
 
 .hero-bg-overlay {
@@ -144,5 +208,18 @@ body {
 }
 
 h2 {
-  color: #003319;
+  color: #10284a;
+}
+
+.hero-section h2 {
+  color: #ffffff !important;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+  color: var(--military-yellow) !important;
 }

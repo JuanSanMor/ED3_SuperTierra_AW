@@ -36,6 +36,10 @@
                     </div>
                 </div>
             </form>
+            <p class="mt-4 mb-0">
+                ¿No tienes cuenta?
+                <a href="./new" class="btn btn-primary btn-sm ms-1">Crear una cuenta</a>
+            </p>
         </div>
     </div>
 </section>
