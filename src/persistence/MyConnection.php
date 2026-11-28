@@ -23,18 +23,25 @@ class MyConnection
     }
 
     // Constructor privado
-    private function __construct(
-        string $host = "localhost",
-        string $database = "proyectophp",
-        string $user = "juan",
-        string $password = "1234",  
-        int $port = 3306
-    ) {
-        $this->host = $host;
-        $this->user = $user;
-        $this->password = $password;
-        $this->database = $database;
-        $this->port = $port;
+    private function __construct()
+    {
+        $configPath = __DIR__ . DIRECTORY_SEPARATOR . "database.local.php";
+        $config = is_file($configPath) ? require $configPath : [];
+        if (!is_array($config)) {
+            throw new RuntimeException("La configuración local de la base de datos debe devolver un arreglo.");
+        }
+
+        $this->host = (string)($config["host"] ?? "localhost");
+        $this->database = (string)($config["database"] ?? "proyectophp");
+        $this->user = (string)($config["user"] ?? (getenv("DB_USER") ?: ""));
+        $this->password = (string)($config["password"] ?? (getenv("DB_PASSWORD") ?: ""));
+        $this->port = (int)($config["port"] ?? (getenv("DB_PORT") ?: 3306));
+
+        if ($this->user === "") {
+            throw new RuntimeException(
+                "Faltan credenciales de base de datos. Crea src/persistence/database.local.php a partir del archivo de ejemplo."
+            );
+        }
     }
 
     // Método para conectar a la base de datos
