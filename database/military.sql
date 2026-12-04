@@ -1,7 +1,8 @@
-CREATE DATABASE IF NOT EXISTS proyectophp CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+DROP DATABASE IF EXISTS proyectophp;
+CREATE DATABASE proyectophp CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE proyectophp;
 
-CREATE TABLE IF NOT EXISTS military_unit (
+CREATE TABLE military_unit (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     name VARCHAR(120) NOT NULL,
     location VARCHAR(120) NOT NULL,
@@ -11,7 +12,7 @@ CREATE TABLE IF NOT EXISTS military_unit (
     PRIMARY KEY (id)
 ) ENGINE=InnoDB;
 
-CREATE TABLE IF NOT EXISTS armament (
+CREATE TABLE armament (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     name VARCHAR(120) NOT NULL,
     caliber VARCHAR(80) NOT NULL,
@@ -22,14 +23,14 @@ CREATE TABLE IF NOT EXISTS armament (
     CONSTRAINT fk_armament_unit FOREIGN KEY (unit_id) REFERENCES military_unit(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
-CREATE TABLE IF NOT EXISTS degree (
+CREATE TABLE degree (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     name VARCHAR(120) NOT NULL,
     description VARCHAR(255) NOT NULL,
     PRIMARY KEY (id)
 ) ENGINE=InnoDB;
 
-CREATE TABLE IF NOT EXISTS `user` (
+CREATE TABLE `user` (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     name VARCHAR(120) NOT NULL,
     email VARCHAR(254) NOT NULL,
@@ -37,6 +38,30 @@ CREATE TABLE IF NOT EXISTS `user` (
     password VARCHAR(255) NOT NULL,
     PRIMARY KEY (id),
     UNIQUE KEY uq_user_email (email)
+) ENGINE=InnoDB;
+
+CREATE TABLE mission (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    name VARCHAR(120) NOT NULL,
+    description VARCHAR(255) NOT NULL,
+    location VARCHAR(120) NOT NULL,
+    status VARCHAR(40) NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    unit_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT fk_mission_unit FOREIGN KEY (unit_id) REFERENCES military_unit(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE military_personnel (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    name VARCHAR(120) NOT NULL,
+    military_rank VARCHAR(80) NOT NULL,
+    specialty VARCHAR(120) NOT NULL,
+    status VARCHAR(40) NOT NULL,
+    unit_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT fk_military_personnel_unit FOREIGN KEY (unit_id) REFERENCES military_unit(id)
 ) ENGINE=InnoDB;
 
 INSERT INTO military_unit (name, location, type, status, description)

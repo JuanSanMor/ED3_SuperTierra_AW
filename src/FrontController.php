@@ -62,6 +62,38 @@ class FrontController
                 $this->requireLogin();
                 ControllerArmament::getInstance()->delete();
                 break;
+            case "/misiones":
+                $this->requireLogin();
+                ControllerMission::getInstance()->main();
+                break;
+            case "/misiones/new":
+                $this->requireLogin();
+                ControllerMission::getInstance()->new();
+                break;
+            case "/misiones/edit":
+                $this->requireLogin();
+                ControllerMission::getInstance()->edit();
+                break;
+            case "/misiones/delete":
+                $this->requireLogin();
+                ControllerMission::getInstance()->delete();
+                break;
+            case "/personal":
+                $this->requireLogin();
+                ControllerMilitaryPersonnel::getInstance()->main();
+                break;
+            case "/personal/new":
+                $this->requireLogin();
+                ControllerMilitaryPersonnel::getInstance()->new();
+                break;
+            case "/personal/edit":
+                $this->requireLogin();
+                ControllerMilitaryPersonnel::getInstance()->edit();
+                break;
+            case "/personal/delete":
+                $this->requireLogin();
+                ControllerMilitaryPersonnel::getInstance()->delete();
+                break;
             case "/metricas":
                 require_once("./view/metricas.php");
                 break;

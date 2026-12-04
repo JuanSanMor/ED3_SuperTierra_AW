@@ -16,6 +16,10 @@ if ($currentRoute === "" || $currentRoute === "inicio") {
     $activePage = "unidades";
 } elseif (strpos($currentRoute, "armamento") === 0) {
     $activePage = "armamento";
+} elseif (strpos($currentRoute, "misiones") === 0) {
+    $activePage = "misiones";
+} elseif (strpos($currentRoute, "personal") === 0) {
+    $activePage = "personal";
 } elseif (strpos($currentRoute, "user/") === 0) {
     $activePage = "usuarios";
 }
@@ -35,6 +39,8 @@ if ($currentRoute === "" || $currentRoute === "inicio") {
                 <li class="nav-item"><a class="nav-link <?= $activePage === "unidades" ? "active" : "" ?>" href="<?= $base ?>/unidades"><i class="fa-solid fa-shield-halved me-1"></i> Unidades</a></li>
                 <?php if (isset($_SESSION["login"])) { ?>
                     <li class="nav-item"><a class="nav-link <?= $activePage === "armamento" ? "active" : "" ?>" href="<?= $base ?>/armamento"><i class="fa-solid fa-crosshairs me-1"></i> Armamento</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $activePage === "misiones" ? "active" : "" ?>" href="<?= $base ?>/misiones"><i class="fa-solid fa-bullseye me-1"></i> Misiones</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $activePage === "personal" ? "active" : "" ?>" href="<?= $base ?>/personal"><i class="fa-solid fa-people-group me-1"></i> Personal</a></li>
                 <?php } ?>
                 <li class="nav-item"><a class="nav-link" href="<?= $base ?>/#institucion"><i class="fa-solid fa-landmark me-1"></i> Institución</a></li>
                 <?php if (isset($_SESSION["login"])) { ?>

@@ -14,6 +14,8 @@ require_once("./src/persistence/entity/Degree.php");
 require_once("./src/persistence/entity/User.php");
 require_once("./src/persistence/entity/MilitaryUnit.php");
 require_once("./src/persistence/entity/Armament.php");
+require_once("./src/persistence/entity/Mission.php");
+require_once("./src/persistence/entity/MilitaryPersonnel.php");
 
 /* Cargando respositorios */
 require_once("./src/persistence/repository/Repository.php");
@@ -21,6 +23,8 @@ require_once("./src/persistence/repository/RepositoryDegree.php");
 require_once("./src/persistence/repository/RepositoryUser.php");
 require_once("./src/persistence/repository/RepositoryMilitaryUnit.php");
 require_once("./src/persistence/repository/RepositoryArmament.php");
+require_once("./src/persistence/repository/RepositoryMission.php");
+require_once("./src/persistence/repository/RepositoryMilitaryPersonnel.php");
 
 /* Cargando Controladores */
 require_once("./src/controller/Controller.php");
@@ -28,6 +32,8 @@ require_once("./src/controller/ControllerDegree.php");
 require_once("./src/controller/ControllerUser.php");
 require_once("./src/controller/ControllerMilitaryUnit.php");
 require_once("./src/controller/ControllerArmament.php");
+require_once("./src/controller/ControllerMission.php");
+require_once("./src/controller/ControllerMilitaryPersonnel.php");
 
 /*cargamos controlador de vistas */
 require_once("./src/FrontController.php");
