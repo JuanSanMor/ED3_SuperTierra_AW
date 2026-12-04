@@ -22,6 +22,23 @@ CREATE TABLE IF NOT EXISTS armament (
     CONSTRAINT fk_armament_unit FOREIGN KEY (unit_id) REFERENCES military_unit(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
+CREATE TABLE IF NOT EXISTS degree (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    name VARCHAR(120) NOT NULL,
+    description VARCHAR(255) NOT NULL,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS `user` (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    name VARCHAR(120) NOT NULL,
+    email VARCHAR(254) NOT NULL,
+    phone VARCHAR(30) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_user_email (email)
+) ENGINE=InnoDB;
+
 INSERT INTO military_unit (name, location, type, status, description)
 SELECT 'Batallón de Infantería', 'Órbita de Super Tierra, Sector de Defensa 01', 'Infantería', 'Operativa', 'Unidad orientada a operaciones de seguridad territorial.'
 WHERE NOT EXISTS (SELECT 1 FROM military_unit WHERE name = 'Batallón de Infantería');
